@@ -1,0 +1,47 @@
+[tools]
+fnox = "latest"
+python = "3.12"
+
+[tasks.dev]
+description = "Run FastAPI development server with auto-reload"
+run = "uvicorn app.main:app --reload --host 0.0.0.0 --port 8000"
+
+[tasks.db-upgrade]
+description = "Run database migrations (upgrade to latest)"
+run = "alembic upgrade head"
+
+[tasks.db-downgrade]
+description = "Rollback last database migration"
+run = "alembic downgrade -1"
+
+[tasks.db-migration]
+description = "Create new database migration (usage: mise run db-migration -- 'description')"
+run = "alembic revision --autogenerate -m"
+
+[tasks.db-reset]
+description = "Reset database (WARNING: destructive)"
+run = "alembic downgrade base && alembic upgrade head"
+
+[tasks.test]
+description = "Run test suite with pytest"
+run = "pytest tests/ -v"
+
+[tasks.test-watch]
+description = "Run tests in watch mode"
+run = "pytest-watch tests/ -v"
+
+[tasks.lint]
+description = "Run code quality checks (ruff)"
+run = "ruff check ."
+
+[tasks.format]
+description = "Format code with ruff"
+run = "ruff format ."
+
+[tasks.install]
+description = "Install project dependencies"
+run = "pip install -r requirements.txt"
+
+[tasks.shell]
+description = "Open interactive Python shell with app context"
+run = "python -i -c 'from app.main import app; from app.database import SessionLocal; db = SessionLocal()'"
